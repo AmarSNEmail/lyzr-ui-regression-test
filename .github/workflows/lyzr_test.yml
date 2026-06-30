@@ -1,0 +1,26 @@
+name: Lyzr UI Regression Test Execution
+
+# This mandates that the Lyzr agent triggers automatically every single time you push code updates to your master branch
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  run-lyzr-agent-analysis:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Pull repository code down
+      uses: actions/checkout@v4
+
+    - name: Fire Lyzr Studio API Inference Call
+      run: |
+        curl -X POST 'https://agent-prod.studio.lyzr.ai/v3/inference/chat/' \
+          -H 'Content-Type: application/json' \
+          -H 'x-api-key: ${{ secrets.LYZR_API_KEY }}' \
+          -d '{
+            "user_id": "servicenowvideos2021@gmail.com",
+            "agent_id": "6a41f65d54a3d76e2af3fe1d",
+            "session_id": "6a41f65d54a3d76e2af3fe1d-fir4enja",
+            "message": "Please scan and execute the standard UI regression check on these system states."
+          }'
